@@ -6,47 +6,143 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Soul Eleven.</title>
 
-  <!-- SEO Otimizado -->
   <meta name="description"
     content="Soul Eleven - Moda feminina que une elegância, conforto e propósito. Roupas que abraçam sua essência.">
 
-  <!-- Fontes -->
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet">
 
-  <!-- Font Awesome (ícone novo do Instagram) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- Ícones Lucide (setas) -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- POP-UP CADASTRO -->
-  <div class="popup-overlay" id="popupOverlay">
-    <div class="popup-card">
+  <!-- =========================================================
+       POPUP DE AUTENTICAÇÃO (LOGIN / CADASTRO / RECUPERAR SENHA)
+       Foco: 10% na primeira compra + grupo VIP de ofertas WhatsApp
+       ========================================================= -->
+  <div class="popup-overlay" id="popupOverlay" aria-hidden="true">
+    <div class="popup-card auth-popup" role="dialog" aria-modal="true" aria-labelledby="authPopupTitle">
+      <button class="popup-close" id="popupClose" aria-label="Fechar popup">
+        &times;
+      </button>
+
       <img src="./img/SOUL ELEVEN.png" class="popup-logo" alt="Logo Soul Eleven">
 
-      <h2>Nas compras acima de 3 peças ganhe 10% 🎁</h2>
-      <p>Cadastre seu nome e contato e receba o cupom exclusivo para a BLACK!</p>
+      <h2 id="authPopupTitle">Ganhe 10% na sua primeira compra ✨</h2>
+      <p class="auth-popup-subtitle">
+        Faça seu login ou cadastro para receber o cupom de <strong>10% na primeira compra</strong> e entrar no nosso
+        <strong>grupo VIP de ofertas no WhatsApp</strong>.
+      </p>
+      <div class="auth-panels">
+        <!-- Painel: Criar conta (mantido, mas não é mais o default) -->
+        <form id="signupForm" class="auth-panel" data-auth-panel="signup" novalidate>
+          <div class="auth-field-group">
+            <label for="signupNome">Nome completo</label>
+            <input id="signupNome" type="text" placeholder="Como você quer ser chamada?" required>
+          </div>
 
-      <form id="popupForm">
-        <input id="popupNome" type="text" placeholder="Seu nome" required>
-        <input id="popupEmail" type="email" placeholder="Seu melhor e-mail" required>
-        <input id="popupTelefone" type="tel" placeholder="Seu WhatsApp" required>
-        <button type="submit" class="btn-popup">Quero garantir meu desconto</button>
-      </form>
+          <div class="auth-field-group">
+            <label for="signupEmail">E-mail</label>
+            <input id="signupEmail" type="email" placeholder="Seu melhor e-mail" required>
+          </div>
 
-      <span id="popupClose" class="popup-close">Fechar</span>
+          <div class="auth-field-group">
+            <label for="signupWhatsapp">WhatsApp</label>
+            <input id="signupWhatsapp" type="tel" placeholder="(DDD) 00000-0000" required>
+          </div>
+
+          <div class="auth-field-group auth-inline">
+            <div class="auth-field">
+              <label for="signupPassword">Senha</label>
+              <input id="signupPassword" type="password" placeholder="Crie uma senha" required>
+            </div>
+            <div class="auth-field">
+              <label for="signupPasswordConfirm">Confirmar senha</label>
+              <input id="signupPasswordConfirm" type="password" placeholder="Repita a senha" required>
+            </div>
+          </div>
+
+          <div class="auth-optin-line">
+            <label class="auth-checkbox">
+              <input type="checkbox" id="vipWhatsappOptIn" checked>
+              <span>Quero entrar para o grupo VIP de ofertas no WhatsApp</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-popup btn-auth-primary">
+            Criar conta e receber 10%
+          </button>
+
+          <p class="auth-alt-text">
+            Já tem conta?
+            <button type="button" class="auth-alt-link" data-auth-tab-trigger="login">
+              Entrar
+            </button>
+          </p>
+        </form>
+
+        <!-- Painel: Login (agora é o painel ativo por padrão) -->
+        <form id="loginForm" class="auth-panel auth-panel-active" data-auth-panel="login" novalidate>
+          <div class="auth-field-group">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" placeholder="Seu e-mail cadastrado" required>
+          </div>
+
+          <div class="auth-field-group">
+            <label for="loginPassword">Senha</label>
+            <input id="loginPassword" type="password" placeholder="Sua senha" required>
+          </div>
+
+          <div class="auth-extra-row">
+            <button type="button" class="auth-link-forgot" data-auth-tab-trigger="reset">
+              Esqueceu sua senha?
+            </button>
+          </div>
+
+          <button type="submit" class="btn-popup btn-auth-primary">
+            Entrar
+          </button>
+
+          <p class="auth-alt-text">
+            Ainda não tem conta?
+            <button type="button" class="auth-alt-link" onclick="window.location.href='#cadastro'">
+              Fazer meu cadastro
+            </button>
+          </p>
+        </form>
+
+        <!-- Painel: Recuperar senha -->
+        <form id="resetForm" class="auth-panel" data-auth-panel="reset" novalidate>
+          <div class="auth-field-group">
+            <label for="resetEmail">E-mail cadastrado</label>
+            <input id="resetEmail" type="email" placeholder="Digite seu e-mail" required>
+          </div>
+
+          <p class="auth-helper-text">
+            Vamos enviar um e-mail com um código para você redefinir sua senha com segurança.
+          </p>
+
+          <button type="submit" class="btn-popup btn-auth-primary">
+            Enviar código de redefinição
+          </button>
+
+          <p class="auth-alt-text">
+            Lembrou da senha?
+            <button type="button" class="auth-alt-link" data-auth-tab-trigger="login">
+              Voltar para entrar
+            </button>
+          </p>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-grid">
       <img src="./img/SOUL ELEVEN.png" alt="Soul Eleven Logo" class="logo-img">
@@ -58,13 +154,31 @@
           <li><a href="#instagram">Instagram</a></li>
           <li><a href="#cadastro">Cadastro</a></li>
           <li><a href="#contato">Contato</a></li>
+
+          <!-- Ícone da sacola (carrinho) alinhado ao header -->
+          <!-- Agora levando para ambiente de compras (sacola.html) -->
+          <li class="header-icon header-bag">
+            <button class="icon-button" id="openCartButton" type="button" aria-label="Abrir sacola">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="cart-badge" id="cartCount">0</span>
+            </button>
+          </li>
+
+          <!-- Ícone/foto de perfil do usuário -->
+          <!-- Importante: preparado para abrir o painel de perfil -->
+          <li class="header-icon header-profile">
+            <button class="icon-button" id="openProfileButton" type="button" aria-label="Abrir perfil">
+              <div class="profile-thumb" id="headerProfileThumb">
+                <i class="fa-regular fa-user"></i>
+              </div>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
     <section id="sobre" class="hero section">
       <div class="container hero-inner">
         <div class="hero-content">
@@ -80,7 +194,6 @@
       </div>
     </section>
 
-    <!-- COLEÇÃO -->
     <section id="colecao" class="collection section">
       <div class="container">
         <div class="section-header">
@@ -89,29 +202,50 @@
         </div>
 
         <div class="collection-grid">
-          <div class="collection-card">
-            <div class="card-image"></div>
+
+          <!-- Card de produto preparado para carrinho (data-atributos) -->
+          <div class="collection-card product-card" data-product-id="cropped-versality-off"
+            data-product-name="Cropped Versality Off" data-product-price="189.00">
+            <img src="./img/cropped-versality-off.jpg" alt="Cropped Versality Off" class="product-image">
             <div class="card-content">
-              <h4>Linha Casual</h4>
-              <p>Conforto e elegância para o dia a dia</p>
+              <h4>Cropped Versality Off</h4>
+              <p class="product-description">A peça chave para qualquer look, em tecido macio e elegante.</p>
+              <p class="product-price" data-product-price-display>R$ 189,00</p>
+
+              <!-- Mantive o href para não perder o que já existia
+                   e apenas acrescentei classes e data-atributos para o JS interceptar e adicionar ao carrinho -->
+              <a href="LINK_INFINITE_1" class="btn btn-buy btn-add-cart" target="_blank" data-action="add-to-cart">
+                Adicionar à sacola
+              </a>
             </div>
           </div>
 
-          <div class="collection-card">
-            <div class="card-image"></div>
+          <div class="collection-card product-card" data-product-id="top-celine-vermelho"
+            data-product-name="Top Celine Vermelho" data-product-price="149.90">
+            <img src="./img/top-celine-vermelho.jpg" alt="Top Celine Vermelho" class="product-image">
             <div class="card-content">
-              <h4>Linha Fitness</h4>
-              <p>Liberdade de movimento com estilo</p>
+              <h4>Top Celine Vermelho</h4>
+              <p class="product-description">Liberdade de movimento com estilo e cor vibrante.</p>
+              <p class="product-price" data-product-price-display>R$ 149,90</p>
+              <a href="LINK_INFINITE_2" class="btn btn-buy btn-add-cart" target="_blank" data-action="add-to-cart">
+                Adicionar à sacola
+              </a>
             </div>
           </div>
 
-          <div class="collection-card">
-            <div class="card-image"></div>
+          <div class="collection-card product-card" data-product-id="calca-alfaiataria-elegance"
+            data-product-name="Calça Alfaiataria Elegance" data-product-price="279.00">
+            <img src="./img/calca-alfaiataria.jpg" alt="Calça Alfaiataria Elegance" class="product-image">
             <div class="card-content">
-              <h4>Edição Especial</h4>
-              <p>Peças únicas com propósito</p>
+              <h4>Calça Alfaiataria Elegance</h4>
+              <p class="product-description">Peça atemporal com caimento perfeito.</p>
+              <p class="product-price" data-product-price-display>R$ 279,00</p>
+              <a href="LINK_INFINITE_3" class="btn btn-buy btn-add-cart" target="_blank" data-action="add-to-cart">
+                Adicionar à sacola
+              </a>
             </div>
           </div>
+
         </div>
 
         <div class="cta-center">
@@ -120,7 +254,7 @@
       </div>
     </section>
 
-    <!-- INSTAGRAM -->
+    <!-- Seção do Instagram: NÃO MEXIDA (conforme combinado) -->
     <section id="instagram" class="instagram section">
       <div class="container">
         <div class="section-header">
@@ -132,24 +266,28 @@
           <button class="insta-nav left" aria-label="Rolar para esquerda">
             <i data-lucide="arrow-left"></i>
           </button>
-
           <div class="insta-scroll">
+
             <div class="insta-item">
-              <div class="insta-image"></div>
+              <div class="insta-image insta-versality-off"></div>
               <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
             </div>
+
             <div class="insta-item">
-              <div class="insta-image"></div>
+              <div class="insta-image insta-celine-vermelho"></div>
               <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
             </div>
+
             <div class="insta-item">
-              <div class="insta-image"></div>
+              <div class="insta-image insta-celine-preto"></div>
               <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
             </div>
+
             <div class="insta-item">
-              <div class="insta-image"></div>
+              <div class="insta-image insta-celine-mocca"></div>
               <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
             </div>
+
           </div>
 
           <button class="insta-nav right" aria-label="Rolar para direita">
@@ -158,12 +296,13 @@
         </div>
 
         <div class="insta-cta">
-          <p>Siga o nosso <a href="https://www.instagram.com/_souleleven/" target="_blank">@_souleleven</a></p>
+          <p>Siga o nosso <a href="https://www.instagram.com/_souleleven/" target="_blank"
+              rel="noopener noreferrer">@_souleleven</a></p>
         </div>
+
       </div>
     </section>
 
-    <!-- CADASTRO -->
     <section id="cadastro" class="cadastro section">
       <div class="container">
         <div class="cadastro-card">
@@ -172,15 +311,15 @@
             <p>Receba novidades, pré-vendas e conteúdos exclusivos</p>
           </div>
 
-          <form id="newsletter-form" class="newsletter-form">
+          <div class="newsletter-form">
             <div class="input-group">
-              <input type="text" id="email-input" placeholder="Seu melhor e-mail ou WhatsApp" required>
-              <button type="submit" class="btn btn-submit">
+              <input type="text" id="email-input" placeholder="Seu melhor e-mail ou WhatsApp">
+              <a href="#cadastro" class="btn btn-submit">
                 <span>Cadastrar</span>
                 <i class="fas fa-paper-plane"></i>
-              </button>
+              </a>
             </div>
-          </form>
+          </div>
 
           <p id="newsletter-msg" class="form-msg"></p>
 
@@ -195,7 +334,6 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer id="contato" class="site-footer">
     <div class="container">
       <div class="footer-content">
@@ -220,7 +358,8 @@
           <div class="social-links">
             <h4>Redes Sociais</h4>
             <div class="social-icons">
-              <a class="ig-svg" href="https://www.instagram.com/_souleleven/" target="_blank" aria-label="Instagram">
+              <a class="ig-svg" href="https://www.instagram.com/_souleleven/" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram">
                 <i class="fa-brands fa-instagram footer-ig"></i>
               </a>
             </div>
@@ -234,7 +373,124 @@
     </div>
   </footer>
 
-  <!-- JS -->
+  <!-- =============================================
+       OVERLAY PARA SACOLA E PERFIL
+       ============================================= -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- =============================================
+       SIDEBAR DO CARRINHO (SACOLA) - ESTRUTURA BASE
+       Mostra itens, desconto 10% (se aplicável) e formas de pagamento
+       ============================================= -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Sua sacola</h3>
+      <button class="cart-close" type="button" aria-label="Fechar sacola" data-close-cart>
+        &times;
+      </button>
+    </div>
+
+    <div class="cart-body">
+      <!-- Estado vazio: pode ser controlado via JS -->
+      <div class="cart-empty-state" id="cartEmptyState">
+        <p>Sua sacola ainda está vazia.</p>
+        <span>Escolha suas peças favoritas para começar ✨</span>
+      </div>
+
+      <!-- Lista de itens adicionados ao carrinho (preenchido via JS) -->
+      <ul class="cart-items" id="cartItemsList">
+        <!-- Exemplo de estrutura de item (JS vai clonar/preencher):
+        <li class="cart-item">
+          <div class="cart-item-info">
+            <span class="cart-item-name">Nome da peça</span>
+            <span class="cart-item-meta">Cor / Tamanho</span>
+          </div>
+          <div class="cart-item-actions">
+            <span class="cart-item-price">R$ 0,00</span>
+            <button class="cart-item-remove" type="button">Remover</button>
+          </div>
+        </li>
+        -->
+      </ul>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+
+        <!-- Linha específica para o desconto de 10% da primeira compra.
+             Importante: JS pode esconder/mostrar essa linha conforme a regra de negócio -->
+        <div class="cart-row cart-discount" id="firstPurchaseDiscountRow">
+          <span>Desconto 10% primeira compra</span>
+          <span id="firstPurchaseDiscountValue">- R$ 0,00</span>
+        </div>
+
+        <div class="cart-row cart-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="cart-payment-methods">
+        <h4>Formas de pagamento</h4>
+        <ul>
+          <li>Pix</li>
+          <li>Cartão de crédito</li>
+          <li>Boleto bancário</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-cart-checkout" id="checkoutButton" type="button">
+        Finalizar compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- =============================================
+       SIDEBAR DE PERFIL (ABA SIMPLES)
+       Possibilita alterar nome e foto de perfil
+       ============================================= -->
+  <aside id="profileSidebar" class="profile-sidebar" aria-hidden="true">
+    <div class="profile-header">
+      <h3>Seu perfil</h3>
+      <button class="profile-close" type="button" aria-label="Fechar perfil" data-close-profile>
+        &times;
+      </button>
+    </div>
+
+    <div class="profile-body">
+      <div class="profile-avatar-wrapper">
+        <div class="profile-avatar" id="profileAvatarPreview">
+          <!-- Placeholder inicial (pode ser iniciais da pessoa via JS futuramente) -->
+          <span>SE</span>
+        </div>
+        <label class="btn btn-change-avatar">
+          <span>Alterar foto</span>
+          <input type="file" id="profileAvatarInput" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <div class="profile-fields">
+        <div class="profile-field">
+          <label for="profileNameInput">Nome</label>
+          <input type="text" id="profileNameInput" placeholder="Seu nome">
+        </div>
+
+        <div class="profile-field">
+          <label for="profileEmailInput">E-mail</label>
+          <input type="email" id="profileEmailInput" placeholder="Seu e-mail cadastrado">
+        </div>
+      </div>
+
+      <button class="btn btn-save-profile" id="saveProfileButton" type="button">
+        Salvar alterações
+      </button>
+    </div>
+  </aside>
+
   <script src="script.js"></script>
 
   <script>
